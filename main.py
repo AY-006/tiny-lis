@@ -1,12 +1,32 @@
-import bisect,os
-d=list(map(int,open('/input/lis.in').read().split()))
-o=[];i=1
-for _ in range(d[0] if d else 0):
- n=d[i];i+=1;t=[]
- for x in d[i:i+n]:
-  j=bisect.bisect_left(t,x)
-  if j==len(t):t.append(x)
-  else:t[j]=x
- i+=n;o.append(str(len(t)))
-os.makedirs('/output',exist_ok=True)
-open('/output/lis.out','w').write('\n'.join(o))
+import bisect
+import os
+
+
+def lis_length(values):
+    tails = []
+    for value in values:
+        index = bisect.bisect_left(tails, value)
+        if index == len(tails):
+            tails.append(value)
+        else:
+            tails[index] = value
+    return len(tails)
+
+
+def main():
+    with open("/input/lis.in", encoding="utf-8") as f:
+        data = list(map(int, f.read().split()))
+    answers = []
+    position = 1
+    for _ in range(data[0] if data else 0):
+        count = data[position]
+        position += 1
+        answers.append(str(lis_length(data[position:position + count])))
+        position += count
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/lis.out", "w", encoding="utf-8") as f:
+        f.write("\n".join(answers))
+
+
+if __name__ == "__main__":
+    main()
